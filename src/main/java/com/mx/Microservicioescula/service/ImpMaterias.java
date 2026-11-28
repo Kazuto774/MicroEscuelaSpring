@@ -27,7 +27,7 @@ public class ImpMaterias implements MetodosMaterias{
 	@Override
 	public Respuesta guardar(Materia materia) {
 		Respuesta rs = new Respuesta();
-		if(materiaDao.findAll().isEmpty()) {
+		if(materiaDao.findAll().isEmpty() && materia != null) {
 			materiaDao.save(materia);
 			rs.setMensaje("Esta materia ha sido registrada");
 			rs.setSuccess(true);
