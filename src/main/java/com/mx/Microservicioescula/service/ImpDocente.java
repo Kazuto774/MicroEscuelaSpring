@@ -19,7 +19,6 @@ public class ImpDocente implements MetodosDocente{
 	
 	@Override
 	public Respuesta guardar(Docente docente) {
-		// TODO Auto-generated method stub
 		Respuesta rs = new Respuesta();
 		if(docenteDao.findAll().isEmpty()) {
 			if(docente.getMateria() == null) {
@@ -73,9 +72,11 @@ public class ImpDocente implements MetodosDocente{
 		}
 	}
 
+	/**
+	 * Método para editar la información de un docente
+	 */
 	@Override
 	public Respuesta editar(Docente docente) {
-		// TODO Auto-generated method stub
 		Respuesta rs = new Respuesta();
 		if(docente.getMateria() == null) {
 			docenteDao.save(docente);
@@ -101,7 +102,6 @@ public class ImpDocente implements MetodosDocente{
 
 	@Override
 	public void eliminar(Docente docente) {
-		// TODO Auto-generated method stub
 		docente = docenteDao.findById(docente.getId_docente()).orElse(null);
 		if(docente.getMateria()==null) {
 			docenteDao.delete(docente);
@@ -113,7 +113,6 @@ public class ImpDocente implements MetodosDocente{
 
 	@Override
 	public Respuesta buscar(Docente docente) {
-		// TODO Auto-generated method stub
 		Respuesta rs = new Respuesta();
 		docente = docenteDao.findById(docente.getId_docente()).orElse(null);
 		if(docente == null) {
@@ -131,7 +130,6 @@ public class ImpDocente implements MetodosDocente{
 
 	@Override
 	public Respuesta mostrar() {
-		// TODO Auto-generated method stub
 		Respuesta rs = new Respuesta();
 		if(docenteDao.findAll().isEmpty()) {
 			rs.setMensaje("No exisyen docentes en la BD");
